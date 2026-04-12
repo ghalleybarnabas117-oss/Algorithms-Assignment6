@@ -5,9 +5,9 @@ Implement three versions: naive recursive, memoization, and tabulation.
 
 import json
 import time
+import os
 
-
-# ============================================================================
+# ============================================================================ 
 # PART 1: NAIVE RECURSIVE SOLUTION
 # ============================================================================
 
@@ -35,10 +35,24 @@ def lcs_recursive(seq1, seq2):
     # Hint: If last characters match, LCS length = 1 + LCS of remaining sequences
     # Hint: If last characters don't match, try removing last char from each sequence, take max
     
-    pass  # Delete this and write your code
+    # pass  # Delete this and write your code
 
 
-# ============================================================================
+def lcs_recursive(seq1, seq2):
+    # Base case
+    if len(seq1) == 0 or len(seq2) == 0:
+        return 0
+
+    # If last characters match
+    if seq1[-1] == seq2[-1]:
+        return 1 + lcs_recursive(seq1[:-1], seq2[:-1])
+    else:
+        return max(
+            lcs_recursive(seq1[:-1], seq2),
+            lcs_recursive(seq1, seq2[:-1])
+        )
+
+# ============================================================================ 
 # PART 2: MEMOIZATION (TOP-DOWN WITH CACHING)
 # ============================================================================
 
@@ -65,10 +79,34 @@ def lcs_memoization(seq1, seq2):
     # Hint: Check cache before computing, store result before returning
     # Hint: You may want to create a helper function that takes indices
     
-    pass  # Delete this and write your code
+    # pass  # Delete this and write your code
 
+def lcs_memoization(seq1, seq2):
+    cache = {}
 
-# ============================================================================
+    def helper(i, j):
+        # Base case
+        if i == 0 or j == 0:
+            return 0
+
+        # Check cache
+        if (i, j) in cache:
+            return cache[(i, j)]
+
+        # If characters match
+        if seq1[i - 1] == seq2[j - 1]:
+            cache[(i, j)] = 1 + helper(i - 1, j - 1)
+        else:
+            cache[(i, j)] = max(
+                helper(i - 1, j),
+                helper(i, j - 1)
+            )
+
+        return cache[(i, j)]
+
+    return helper(len(seq1), len(seq2))
+
+# ============================================================================ 
 # PART 3: TABULATION (BOTTOM-UP WITH TABLE)
 # ============================================================================
 
@@ -96,10 +134,27 @@ def lcs_tabulation(seq1, seq2):
     # Hint: If characters match: dp[i][j] = dp[i-1][j-1] + 1
     # Hint: If characters don't match: dp[i][j] = max(dp[i-1][j], dp[i][j-1])
     
-    pass  # Delete this and write your code
+    # pass  # Delete this and write your code
 
 
-# ============================================================================
+def lcs_tabulation(seq1, seq2):
+    m = len(seq1)
+    n = len(seq2)
+
+    # Create a 2D DP table initialized to 0
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+
+    # Build the table bottom-up
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if seq1[i - 1] == seq2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+
+    return dp[m][n]
+
+# ============================================================================ 
 # TESTING & TIMING
 # ============================================================================
 
@@ -111,9 +166,9 @@ def load_sequence(filename):
 
 def test_small_cases():
     """Test all implementations on small known cases."""
-    print("="*70)
-    print("TESTING ON SMALL CASES")
-    print("="*70 + "\n")
+    print("= - starter_code.py:169"*70)
+    print("TESTING ON SMALL CASES - starter_code.py:170")
+    print("= - starter_code.py:171"*70 + "\n")
     
     test_cases = [
         ("AGGTAB", "GXTXAYB", 4),  # LCS: GTAB
@@ -123,42 +178,42 @@ def test_small_cases():
     ]
     
     for seq1, seq2, expected in test_cases:
-        print(f"Test: '{seq1}' vs '{seq2}'")
-        print(f"  Expected LCS length: {expected}")
+        print(f"Test: '{seq1}' vs '{seq2}' - starter_code.py:181")
+        print(f"Expected LCS length: {expected} - starter_code.py:182")
         
         # Test recursive
         try:
             result = lcs_recursive(seq1, seq2)
             status = "✓ PASS" if result == expected else "✗ FAIL"
-            print(f"  Recursive: {result} {status}")
+            print(f"Recursive: {result} {status} - starter_code.py:188")
         except Exception as e:
-            print(f"  Recursive: ERROR - {str(e)}")
+            print(f"Recursive: ERROR  {str(e)} - starter_code.py:190")
         
         # Test memoization
         try:
             result = lcs_memoization(seq1, seq2)
             status = "✓ PASS" if result == expected else "✗ FAIL"
-            print(f"  Memoization: {result} {status}")
+            print(f"Memoization: {result} {status} - starter_code.py:196")
         except Exception as e:
-            print(f"  Memoization: ERROR - {str(e)}")
+            print(f"Memoization: ERROR  {str(e)} - starter_code.py:198")
         
         # Test tabulation
         try:
             result = lcs_tabulation(seq1, seq2)
             status = "✓ PASS" if result == expected else "✗ FAIL"
-            print(f"  Tabulation: {result} {status}")
+            print(f"Tabulation: {result} {status} - starter_code.py:204")
         except Exception as e:
-            print(f"  Tabulation: ERROR - {str(e)}")
+            print(f"Tabulation: ERROR  {str(e)} - starter_code.py:206")
         
         print()
 
 
 def time_recursive():
     """Time the recursive solution on progressively larger inputs."""
-    print("\n" + "="*70)
-    print("TIMING RECURSIVE SOLUTION")
-    print("="*70 + "\n")
-    print("WARNING: Recursive solution will become very slow!\n")
+    print("\n - starter_code.py:213" + "="*70)
+    print("TIMING RECURSIVE SOLUTION - starter_code.py:214")
+    print("= - starter_code.py:215"*70 + "\n")
+    print("WARNING: Recursive solution will become very slow!\n - starter_code.py:216")
     
     sizes = [10, 20, 50]  # Keep small to avoid infinite wait
     
@@ -167,30 +222,30 @@ def time_recursive():
         seq1 = data["sequence1"]
         seq2 = data["sequence2"]
         
-        print(f"Sequence length: {size}")
+        print(f"Sequence length: {size} - starter_code.py:225")
         
         start = time.perf_counter()
         result = lcs_recursive(seq1, seq2)
         elapsed = time.perf_counter() - start
         
-        print(f"  LCS length: {result}")
-        print(f"  Time: {elapsed:.4f} seconds\n")
+        print(f"LCS length: {result} - starter_code.py:231")
+        print(f"Time: {elapsed:.4f} seconds\n - starter_code.py:232")
         
         if elapsed > 5.0:
-            print("  Stopping - recursive is too slow for larger inputs!\n")
+            print("Stopping  recursive is too slow for larger inputs!\n - starter_code.py:235")
             break
 
 
 def compare_all_approaches():
     """Compare all three approaches on sequences of increasing size."""
-    print("\n" + "="*70)
-    print("COMPARING ALL APPROACHES")
-    print("="*70 + "\n")
+    print("\n - starter_code.py:241" + "="*70)
+    print("COMPARING ALL APPROACHES - starter_code.py:242")
+    print("= - starter_code.py:243"*70 + "\n")
     
     sizes = [10, 20, 50, 100, 200, 500, 1000]
     
-    print(f"{'Size':<10} {'Recursive':<15} {'Memoization':<15} {'Tabulation':<15}")
-    print("-" * 70)
+    print(f"{'Size':<10} {'Recursive':<15} {'Memoization':<15} {'Tabulation':<15} - starter_code.py:247")
+    print("" * 70)
     
     for size in sizes:
         data = load_sequence(f"dna_{size}.json")
@@ -231,17 +286,22 @@ def compare_all_approaches():
         mem_str = f"{times['memoization']:.4f}s" if times['memoization'] else "ERROR"
         tab_str = f"{times['tabulation']:.4f}s" if times['tabulation'] else "ERROR"
         
-        print(f"{size:<10} {rec_str:<15} {mem_str:<15} {tab_str:<15}")
+        print(f"{size:<10} {rec_str:<15} {mem_str:<15} {tab_str:<15} - starter_code.py:289")
 
 
 if __name__ == "__main__":
-    print("DYNAMIC PROGRAMMING ASSIGNMENT - STARTER CODE")
-    print("Implement the LCS functions above, then run tests.\n")
+    print("DYNAMIC PROGRAMMING ASSIGNMENT  STARTER CODE - starter_code.py:293")
+    print("Implement the LCS functions above, then run tests.\n - starter_code.py:294")
     
     # Uncomment these as you complete each part:
     
     # test_small_cases()
-    # time_recursive()
-    # compare_all_approaches()
+    test_small_cases()
     
-    print("\n⚠ Uncomment the test functions in the main block to run tests!")
+    # time_recursive()
+    time_recursive()
+    
+    # compare_all_approaches()
+    compare_all_approaches()
+    
+    print("\n⚠ Uncomment the test functions in the main block to run tests! - starter_code.py:307")
